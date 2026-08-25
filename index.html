@@ -1,637 +1,702 @@
 <!DOCTYPE html>
-<html lang="hi">
-
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>For Vaisu ❤️</title>
+<title>For My Cutie Pie ❤️</title>
 
-<link rel="stylesheet" href="style.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+        radial-gradient(circle at top left, #ffd6e7, transparent 35%),
+        radial-gradient(circle at bottom right, #e7c6ff, transparent 35%),
+        linear-gradient(135deg, #fff0f6, #f9e6ff);
+    color: #4a1830;
+    min-height: 100vh;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+    content: "❤️";
+    position: absolute;
+    font-size: 100px;
+    opacity: 0.08;
+}
+
+.hero::before {
+    top: 5%;
+    left: 5%;
+}
+
+.hero::after {
+    bottom: 5%;
+    right: 5%;
+}
+
+.hero-content {
+    max-width: 850px;
+    z-index: 2;
+}
+
+.small-text {
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a53d67;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(45px, 9vw, 90px);
+    color: #9b2456;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    text-shadow: 2px 3px 8px rgba(100, 20, 60, 0.15);
+}
+
+.subtitle {
+    font-size: clamp(20px, 4vw, 30px);
+    color: #71334e;
+    line-height: 1.6;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.5s infinite;
+    margin: 20px;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+.start-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 16px 35px;
+    background: linear-gradient(135deg, #b52f68, #8f2050);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 18px;
+    box-shadow: 0 10px 25px rgba(143, 32, 80, 0.25);
+    transition: 0.3s;
+}
+
+.start-button:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    padding: 80px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(35px, 6vw, 55px);
+    color: #8f2050;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #7d5065;
+    font-size: 18px;
+    margin-bottom: 50px;
+}
+
+/* =========================
+   LETTER
+========================= */
+
+.letter-box {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(100, 30, 70, 0.12);
+    line-height: 1.9;
+    font-size: 19px;
+}
+
+.letter-box p {
+    margin-bottom: 18px;
+}
+
+.signature {
+    text-align: right;
+    font-size: 22px;
+    color: #922454;
+    margin-top: 30px;
+}
+
+/* =========================
+   MEMORY VAULT
+========================= */
+
+.vault {
+    background: rgba(255,255,255,0.55);
+    border-radius: 35px;
+    padding: 35px;
+    box-shadow: 0 15px 45px rgba(90, 30, 70, 0.12);
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* PHOTO CARD */
+
+.photo-card {
+    background: white;
+    padding: 10px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(60, 20, 50, 0.14);
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+    transform: translateY(-7px) rotate(0deg);
+    box-shadow: 0 15px 35px rgba(60, 20, 50, 0.2);
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #f5dce8;
+}
+
+/* If a photo cannot load */
+.photo-error {
+    height: 330px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #f9e3ed;
+    border-radius: 12px;
+    padding: 20px;
+    color: #8f2050;
+}
+
+/* =========================
+   QUESTIONS
+========================= */
+
+.question-box {
+    margin-top: 60px;
+    background: rgba(255,255,255,0.8);
+    padding: 40px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(80, 20, 50, 0.1);
+}
+
+.question {
+    font-size: 28px;
+    color: #8f2050;
+    margin-bottom: 25px;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.option-btn {
+    border: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    background: #f4b5cd;
+    color: #621b3b;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.25s;
+}
+
+.option-btn:hover {
+    background: #d95b8a;
+    color: white;
+    transform: scale(1.05);
+}
+
+.answer {
+    margin-top: 25px;
+    font-size: 19px;
+    color: #8f2050;
+    min-height: 30px;
+}
+
+/* =========================
+   FINAL MESSAGE
+========================= */
+
+.final {
+    text-align: center;
+    padding-bottom: 100px;
+}
+
+.final-message {
+    font-size: clamp(25px, 5vw, 42px);
+    line-height: 1.5;
+    color: #8f2050;
+    max-width: 800px;
+    margin: auto;
+}
+
+.final-heart {
+    font-size: 80px;
+    margin-top: 30px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #87516a;
+    font-size: 15px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    section {
+        padding: 60px 15px;
+    }
+
+    .letter-box {
+        padding: 25px;
+        font-size: 17px;
+    }
+
+    .vault {
+        padding: 15px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .photo-card img {
+        height: 360px;
+    }
+
+    .photo-error {
+        height: 360px;
+    }
+
+    .question-box {
+        padding: 30px 18px;
+    }
+
+    .question {
+        font-size: 23px;
+    }
+}
+</style>
 </head>
 
 <body>
 
+<!-- =========================
+     HERO
+========================= -->
 
-<!-- =====================================================
-     RAKSHA BANDHAN OPENING
-     ===================================================== -->
+<header class="hero">
 
-<section class="rb-opening" id="rbOpening">
+    <div class="hero-content">
 
-  <div class="rb-particles" aria-hidden="true"></div>
+        <div class="small-text">
+            A little surprise for you
+        </div>
 
-  <div class="rb-thread thread-left"></div>
-  <div class="rb-thread thread-right"></div>
+        <h1>
+            Happy Raksha Bandhan
+        </h1>
 
-  <div class="rb-halo"></div>
+        <div class="heart">
+            ❤️
+        </div>
 
-  <div class="rb-content">
+        <div class="subtitle">
+            To my cutest sister,<br>
+            my favourite troublemaker &amp;<br>
+            my forever little sister 🥰
+        </div>
 
-    <div class="rb-rakhi" aria-hidden="true">
-
-      <span class="rb-knot">✦</span>
-
-      <span class="rb-bead b1"></span>
-      <span class="rb-bead b2"></span>
-      <span class="rb-bead b3"></span>
-      <span class="rb-bead b4"></span>
-
-      <span class="rb-flower f1">✿</span>
-      <span class="rb-flower f2">✿</span>
-      <span class="rb-flower f3">✿</span>
-      <span class="rb-flower f4">✿</span>
+        <a href="#letter" class="start-button">
+            Open Your Surprise 💌
+        </a>
 
     </div>
 
-    <p class="rb-small">
-      A little surprise, made with love
-    </p>
+</header>
 
-    <h1 class="rb-title">
 
-      <span>Happy Raksha Bandhan</span>
+<!-- =========================
+     LETTER
+========================= -->
 
-      <strong>Vaisu ❤️</strong>
+<section id="letter">
 
-    </h1>
+    <div class="container">
 
-    <p class="rb-subtitle">
-      For my favourite sister — one memory at a time.
-    </p>
+        <h2 class="section-title">
+            A Letter For You 💌
+        </h2>
 
-    <button class="rb-enter" id="rbEnter">
-      Open Your Surprise ✨
-    </button>
+        <p class="section-subtitle">
+            From your annoying but loving brother
+        </p>
 
-    <div class="rb-hint">
-      tap to begin
+        <div class="letter-box">
+
+            <p>
+                Dear Vaisu ❤️,
+            </p>
+
+            <p>
+                Happy Raksha Bandhan to the most adorable,
+                caring and slightly annoying sister ever! 😂
+            </p>
+
+            <p>
+                I know I keep teasing you and calling you
+                <b>"Motu"</b>, but honestly, that's just my
+                brotherly way of showing you how much I love you.
+            </p>
+
+            <p>
+                Even though we don't live at the same place,
+                you will always have a very special place in
+                my heart.
+            </p>
+
+            <p>
+                We may fight, tease each other and annoy each
+                other, but at the end of the day, you're my
+                little sister and I'll always be there for you.
+            </p>
+
+            <p>
+                I hope whenever you look at this little website,
+                you remember that your brother loves you more
+                than he says. ❤️
+            </p>
+
+            <p>
+                Keep smiling, keep being the amazing person
+                you are, and never forget that you have one
+                brother who will always have your back.
+            </p>
+
+            <div class="signature">
+                Lots of love,<br>
+                Your annoying Bhai ❤️
+            </div>
+
+        </div>
+
     </div>
-
-  </div>
 
 </section>
 
 
+<!-- =========================
+     MEMORY VAULT
+========================= -->
 
-<!-- =====================================================
-     MAIN EXPERIENCE
-     ===================================================== -->
+<section id="memories">
 
-<div id="mainExperience" class="rb-main-hidden">
+    <div class="container">
 
+        <h2 class="section-title">
+            🔐 Memory Vault
+        </h2>
 
-<!-- =====================================================
-     STEP 1
-     ===================================================== -->
+        <p class="section-subtitle">
+            10 little memories that make me smile ❤️
+        </p>
 
-<div class="container" id="teasingSection">
+        <div class="vault">
 
-  <div class="emoji">😈</div>
+            <div class="photo-grid">
 
-  <h1>
-    Vaisu, ek sawaal hai...
-  </h1>
+                <div class="photo-card">
+                    <img src="./memory-01.jpg"
+                         alt="Memory 1"
+                         onerror="showPhotoError(this)">
+                    <div class="photo-error">
+                        📸<br>
+                        Memory 1 could not be loaded.
+                    </div>
+                </div>
 
-  <p class="question">
-    Kya tum duniya ki sabse cute
-    <b>Motu</b> ho? 😂❤️
-  </p>
+                <div class="photo-card">
+                    <img src="./memory-02.jpg"
+                         alt="Memory 2"
+                         onerror="showPhotoError(this)">
+                    <div class="photo-error">
+                        📸<br>
+                        Memory 2 could not be loaded.
+                    </div>
+                </div>
 
-  <div class="buttons">
+                <div class="photo-card">
+                    <img src="./memory-03.jpg"
+                         alt="Memory 3"
+                         onerror="showPhotoError(this)">
+                    <div class="photo-error">
+                        📸<br>
+                        Memory 3 could not be loaded.
+                    </div>
+                </div>
 
-    <button id="yesBtn">
-      Haan 😇
-    </button>
+                <div class="photo-card">
+                    <img src="./memory-04.jpg"
+                         alt="Memory 4"
+                         onerror="showPhotoError(this)">
+                    <div class="photo-error">
+                        📸<br>
+                        Memory 4 could not be loaded.
+                    </div>
+                </div>
 
-    <button id="noBtn">
-      Nahi 😈
-    </button>
+                <div class="photo-card">
+                    <img src="./memory-05.jpg"
+                         alt="Memory 5"
+                         onerror="showPhotoError(this)">
+                    <div class="photo-error">
+                        📸<br>
+                        Memory 5 could not be loaded.
+                    </div>
+                </div>
 
-  </div>
+                <div class="photo-card">
+                    <img src="./memory-06.jpg"
+                         alt="Memory 6"
+                         onerror="showPhotoError(this)">
+                    <div class="photo-error">
+                        📸<br>
+                        Memory 6 could not be loaded.
+                    </div>
+                </div>
 
-  <p id="message"></p>
+                <div class="photo-card">
+                    <img src="./memory-07.jpg"
+                         alt="Memory 7"
+                         onerror="showPhotoError(this)">
+                    <div class="photo-error">
+                        📸<br>
+                        Memory 7 could not be loaded.
+                    </div>
+                </div>
 
-</div>
+                <div class="photo-card">
+                    <img src="./memory-08.jpg"
+                         alt="Memory 8"
+                         onerror="showPhotoError(this)">
+                    <div class="photo-error">
+                        📸<br>
+                        Memory 8 could not be loaded.
+                    </div>
+                </div>
 
+                <div class="photo-card">
+                    <img src="./memory-09.jpg"
+                         alt="Memory 9"
+                         onerror="showPhotoError(this)">
+                    <div class="photo-error">
+                        📸<br>
+                        Memory 9 could not be loaded.
+                    </div>
+                </div>
 
+                <div class="photo-card">
+                    <img src="./memory-10.jpg"
+                         alt="Memory 10"
+                         onerror="showPhotoError(this)">
+                    <div class="photo-error">
+                        📸<br>
+                        Memory 10 could not be loaded.
+                    </div>
+                </div>
 
-<!-- =====================================================
-     STEP 2 QUIZ
-     ===================================================== -->
+            </div>
 
-<div class="container hidden" id="quizSection">
-
-  <div class="emoji">😂</div>
-
-  <h1>
-    Chalo... thoda sach bolte hain 😏
-  </h1>
-
-  <div id="questionBox">
-
-    <p id="quizQuestion" class="question"></p>
-
-    <div class="quizButtons">
-
-      <button id="option1"></button>
-
-      <button id="option2"></button>
+        </div>
 
     </div>
 
-    <p id="quizMessage"></p>
-
-  </div>
-
-  <p id="progress"></p>
-
-</div>
+</section>
 
 
+<!-- =========================
+     QUESTION
+========================= -->
 
-<!-- =====================================================
-     FUN ZONE
-     ===================================================== -->
+<section>
 
-<div class="container hidden" id="funZone">
+    <div class="container">
 
-  <div class="emoji">🎮</div>
+        <div class="question-box">
 
-  <p class="eyebrow">
-    BONUS ROUND
-  </p>
+            <div class="question">
+                Who is the cutest sister in the world? 😌
+            </div>
 
-  <h1>
-    Vaisu Fun Zone 😂
-  </h1>
+            <div class="options">
 
-  <p class="question">
-    Play a little before opening the memories! ❤️
-  </p>
+                <button class="option-btn"
+                        onclick="answer('Obviously YOU! ❤️')">
+                    Me 😎
+                </button>
 
+                <button class="option-btn"
+                        onclick="answer('Correct answer! It is YOU! 😂❤️')">
+                    Vaisu 🥰
+                </button>
 
-  <div class="fun-grid">
+                <button class="option-btn"
+                        onclick="answer('Wrong answer! Try again 😂')">
+                    Someone else 😭
+                </button>
 
-    <button class="fun-card" data-game="heart">
+            </div>
 
-      <span>❤️</span>
+            <div class="answer" id="answer"></div>
 
-      <b>
-        Heart Catcher
-      </b>
-
-      <small>
-        Catch 10 hearts
-      </small>
-
-    </button>
-
-
-    <button class="fun-card" data-game="tap">
-
-      <span>😂</span>
-
-      <b>
-        Motu Tap
-      </b>
-
-      <small>
-        Tap Motu 10 times
-      </small>
-
-    </button>
-
-
-    <button class="fun-card" data-game="no">
-
-      <span>😈</span>
-
-      <b>
-        Catch the NO
-      </b>
-
-      <small>
-        Catch it 5 times
-      </small>
-
-    </button>
-
-  </div>
-
-
-
-  <!-- BONUS ANIMATIONS -->
-
-  <div class="video-zone">
-
-    <p class="eyebrow">
-      BONUS ANIMATIONS
-    </p>
-
-    <h2>
-      😂 Tiny Vaisu Moments
-    </h2>
-
-
-    <div class="video-grid">
-
-      <div class="mini-video">
-
-        <div>😂</div>
-
-        <b>
-          MOTU ALERT
-        </b>
-
-        <small>
-          Cuteness detected!
-        </small>
-
-      </div>
-
-
-      <div class="mini-video">
-
-        <div>❤️</div>
-
-        <b>
-          SISTER LEVEL 100
-        </b>
-
-        <small>
-          Kind heart unlocked.
-        </small>
-
-      </div>
-
-
-      <div class="mini-video">
-
-        <div>✨</div>
-
-        <b>
-          FINAL SURPRISE
-        </b>
-
-        <small>
-          Something special is waiting.
-        </small>
-
-      </div>
+        </div>
 
     </div>
 
-  </div>
+</section>
 
 
-  <button class="primary" id="toVaultBtn">
+<!-- =========================
+     FINAL MESSAGE
+========================= -->
 
-    Open the Memory Vault 🔐
+<section class="final">
 
-  </button>
+    <div class="container">
 
-</div>
+        <h2 class="section-title">
+            One Last Thing ❤️
+        </h2>
 
+        <p class="final-message">
+            No matter how far apart we are,
+            no matter how much we tease each other,
+            and no matter how many fights we have...
+            <br><br>
+            You'll always be my little sister
+            and I'll always love you. 🥹❤️
+        </p>
 
+        <div class="final-heart">
+            🫶🏻
+        </div>
 
-<!-- =====================================================
-     GAME MODAL
-     ===================================================== -->
-
-<div class="game-modal hidden" id="gameModal">
-
-  <div class="game-card">
-
-    <button class="close-game" id="closeGame">
-      ×
-    </button>
-
-    <p class="eyebrow">
-      BONUS GAME
-    </p>
-
-    <h2 id="gameTitle"></h2>
-
-    <p id="gameInstruction"></p>
-
-    <div id="gameArea"></div>
-
-    <p id="gameScore"></p>
-
-  </div>
-
-</div>
-
-
-
-<!-- =====================================================
-     QUIZ END
-     ===================================================== -->
-
-<div class="container hidden" id="quizEndSection">
-
-  <div class="emoji">
-    🚨😂
-  </div>
-
-  <h1>
-    Investigation complete!
-  </h1>
-
-  <p class="finalQuizText">
-
-    Bas bas... 😂
-
-    <br><br>
-
-    Tumhari saari sachchai record ho chuki hai.
-
-  </p>
-
-  <p class="smallText">
-
-    Ab is evidence ko tumhare khilaaf
-    use kiya jayega. 😈
-
-  </p>
-
-  <button id="photosBtn">
-
-    Bonus Round 🎮
-
-  </button>
-
-</div>
-
-
-
-<!-- =====================================================
-     MEMORY VAULT INTRO
-     ===================================================== -->
-
-<div class="vault-container hidden" id="vaultIntro">
-
-  <div class="lock">
-    🔐
-  </div>
-
-  <p class="eyebrow">
-    A little secret place...
-  </p>
-
-  <h1>
-
-    Vaisu's
-
-    <br>
-
-    <span>
-      Memory Vault
-    </span>
-
-    ❤️
-
-  </h1>
-
-  <p class="intro-text">
-
-    10 memories are waiting for you.
-
-    <br>
-
-    But you'll have to unlock them
-    one by one. 😈
-
-  </p>
-
-  <button class="primary" id="startVaultBtn">
-
-    Open the Vault ✨
-
-  </button>
-
-</div>
-
-
-
-<!-- =====================================================
-     MEMORY VIEWER
-     ===================================================== -->
-
-<div class="vault-container hidden" id="memorySection">
-
-  <div class="topline">
-
-    <span id="memoryNo">
-      MEMORY 01
-    </span>
-
-    <span id="counter">
-      1 / 10
-    </span>
-
-  </div>
-
-
-  <div class="photo-frame">
-
-    <div class="photo-glow"></div>
-
-    <img
-      id="memoryPhoto"
-      src=""
-      alt="Memory photo"
-    >
-
-  </div>
-
-
-  <div class="caption-box">
-
-    <div class="mini-heart">
-      ❤️
     </div>
 
-    <h2 id="memoryTitle"></h2>
-
-    <p id="memoryCaption"></p>
-
-  </div>
+</section>
 
 
-  <button class="primary" id="nextBtn">
-
-    Unlock Next ❤️
-
-  </button>
-
-</div>
-
-
-
-<!-- =====================================================
-     FINAL MEMORY
-     ===================================================== -->
-
-<div class="vault-container hidden" id="finalSection">
-
-  <div class="final-sparkles">
-    ✦ ✨ ❤️ ✨ ✦
-  </div>
-
-  <p class="eyebrow">
-    THE FINAL REVEAL
-  </p>
-
-
-  <!-- IMPORTANT:
-       Photo is in ROOT folder -->
-  <div class="final-photo-wrap dramatic">
-
-    <img
-      src="memory-10.jpg"
-      alt="Final memory"
-    >
-
-  </div>
-
-
-  <h1>
-
-    Okay... this one
-
+<footer>
+    Made with ❤️ by your Bhai
     <br>
-
-    <span>
-      deserves the ending.
-    </span>
-
-    ❤️
-
-  </h1>
+    Happy Raksha Bandhan, Vaisu! 🌸
+</footer>
 
 
-  <p class="final-text">
+<script>
 
-    10 memories.
-    One very special Motu. 😌
+/* =========================
+   QUESTION ANSWER
+========================= */
 
-    <br><br>
+function answer(message) {
 
-    And yes...
-    you looked cute in all of them.
+    document.getElementById("answer").innerHTML = message;
 
-    <br>
-
-    <strong>
-      Don't let this compliment go to your head. 😏
-    </strong>
-
-  </p>
+}
 
 
+/* =========================
+   PHOTO ERROR HANDLER
+========================= */
 
-  <!-- LETTER -->
+function showPhotoError(image) {
 
-  <div class="letter">
+    image.style.display = "none";
 
-    <div class="letter-heart">
-      💌
-    </div>
+    const errorBox = image.nextElementSibling;
 
-    <p class="letter-title">
-      One last thing...
-    </p>
+    if (errorBox) {
+        errorBox.style.display = "flex";
+    }
 
+}
 
-    <p class="letter-text">
-
-      Haan haan, maan liya...
-      tu <strong>Motu</strong> hai 😂😂
-
-    </p>
-
-
-    <p class="letter-text">
-
-      Lekin Motu hone se kya hota hai,
-      dil toh tera ekdum bada hai ❤️
-
-      <br>
-
-      Tu bahut kind-hearted aur achhi
-      insaan hai...
-
-      <br>
-
-      bas thodi si moti hai,
-      woh alag baat hai. 😭😂
-
-    </p>
-
-
-    <p class="letter-text">
-
-      Aur sabse important —
-      tu meri <strong>behen</strong> hai,
-
-      <br>
-
-      isliye tujhe jhelna toh padega hi.
-      😂❤️
-
-    </p>
-
-
-    <p class="letter-text">
-
-      <strong>
-        Love you, Motu! 🫶
-      </strong>
-
-    </p>
-
-  </div>
-
-
-  <p class="ending">
-
-    Made specially for you, Vaisu. ❤️
-
-  </p>
-
-
-  <div class="final-actions">
-
-    <button class="primary" id="restartBtn">
-
-      Start From Beginning ↻
-
-    </button>
-
-
-    <button class="secondary" id="replayBtn">
-
-      Watch Memories Again ✨
-
-    </button>
-
-  </div>
-
-</div>
-
-
-</div>
-
-
-<!-- FLOATING HEARTS -->
-
-<div class="hearts" aria-hidden="true"></div>
-
-
-<script src="script.js"></script>
+</script>
 
 </body>
-
 </html>
