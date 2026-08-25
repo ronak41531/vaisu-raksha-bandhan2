@@ -7,6 +7,11 @@
 <title>For My Cutie Pie ❤️</title>
 
 <style>
+
+/* =====================================================
+   BASIC RESET
+===================================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -19,78 +24,168 @@ html {
 
 body {
     font-family: Georgia, "Times New Roman", serif;
-    background:
-        radial-gradient(circle at top left, #ffd6e7, transparent 35%),
-        radial-gradient(circle at bottom right, #e7c6ff, transparent 35%),
-        linear-gradient(135deg, #fff0f6, #f9e6ff);
+    background: #fff0f6;
     color: #4a1830;
-    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* =========================
-   HERO
-========================= */
+/* =====================================================
+   MAIN APP
+===================================================== */
 
-.hero {
+#app {
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px 20px;
     position: relative;
+}
+
+/* =====================================================
+   SCREENS
+===================================================== */
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    position: relative;
+    padding: 30px 20px 80px;
     overflow: hidden;
 }
 
-.hero::before,
-.hero::after {
-    content: "❤️";
-    position: absolute;
-    font-size: 100px;
-    opacity: 0.08;
+.screen.active {
+    display: flex;
+    animation: screenIn 0.7s ease;
 }
 
-.hero::before {
-    top: 5%;
-    left: 5%;
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
-.hero::after {
-    bottom: 5%;
-    right: 5%;
+/* =====================================================
+   BACKGROUNDS
+===================================================== */
+
+.home {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 10% 10%, #ffd0e3, transparent 32%),
+        radial-gradient(circle at 90% 90%, #dfc2ff, transparent 35%),
+        linear-gradient(135deg, #fff2f7, #f7e8ff);
 }
 
-.hero-content {
+.letter-screen {
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 100% 0%, #ffd8e9, transparent 35%),
+        linear-gradient(135deg, #fff3f7, #f4e5ff);
+}
+
+.memory-screen {
+    display: none;
+    flex-direction: column;
+
+    background:
+        radial-gradient(circle at 0% 0%, #ffd6e7, transparent 30%),
+        radial-gradient(circle at 100% 100%, #e5ccff, transparent 30%),
+        #fff2f7;
+}
+
+.question-screen {
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 50% 0%, #ffd1e3, transparent 40%),
+        linear-gradient(135deg, #fff1f6, #f5e6ff);
+}
+
+.final-screen {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 20% 20%, #ffd2e5, transparent 35%),
+        radial-gradient(circle at 80% 80%, #ddc4ff, transparent 35%),
+        linear-gradient(135deg, #fff1f7, #f5e9ff);
+}
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 25px;
+    opacity: 0.45;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.5;
+    }
+
+    80% {
+        opacity: 0.35;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+/* =====================================================
+   HOME
+===================================================== */
+
+.home-content {
+    width: 100%;
     max-width: 850px;
-    z-index: 2;
+    position: relative;
+    z-index: 3;
 }
 
 .small-text {
-    font-size: 18px;
-    letter-spacing: 3px;
+    font-size: 17px;
+    letter-spacing: 4px;
     text-transform: uppercase;
     color: #a53d67;
-    margin-bottom: 15px;
-}
-
-h1 {
-    font-size: clamp(45px, 9vw, 90px);
-    color: #9b2456;
-    line-height: 1.05;
     margin-bottom: 20px;
-    text-shadow: 2px 3px 8px rgba(100, 20, 60, 0.15);
 }
 
-.subtitle {
-    font-size: clamp(20px, 4vw, 30px);
-    color: #71334e;
-    line-height: 1.6;
+.home h1 {
+    font-size: clamp(43px, 9vw, 90px);
+    line-height: 1.05;
+    color: #9b2456;
+    text-shadow: 2px 4px 10px rgba(100, 20, 60, 0.15);
 }
 
-.heart {
-    font-size: 65px;
+.home-heart {
+    font-size: 75px;
+    margin: 25px 0;
     animation: heartbeat 1.5s infinite;
-    margin: 20px;
 }
 
 @keyframes heartbeat {
@@ -103,84 +198,182 @@ h1 {
     }
 }
 
-.start-button {
+.home-subtitle {
+    font-size: clamp(19px, 4vw, 29px);
+    line-height: 1.7;
+    color: #71334e;
+}
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.main-button {
     display: inline-block;
+    border: none;
     margin-top: 35px;
     padding: 16px 35px;
+
+    border-radius: 50px;
+
     background: linear-gradient(135deg, #b52f68, #8f2050);
     color: white;
-    text-decoration: none;
-    border-radius: 50px;
+
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 18px;
-    box-shadow: 0 10px 25px rgba(143, 32, 80, 0.25);
+
+    cursor: pointer;
+
+    box-shadow: 0 12px 30px rgba(143, 32, 80, 0.25);
+
     transition: 0.3s;
 }
 
-.start-button:hover {
+.main-button:hover {
     transform: translateY(-4px) scale(1.03);
 }
 
-/* =========================
-   SECTIONS
-========================= */
-
-section {
-    padding: 80px 20px;
+.main-button:active {
+    transform: scale(0.97);
 }
 
-.container {
-    max-width: 1100px;
+/* =====================================================
+   TOP NAV
+===================================================== */
+
+.top-nav {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 10;
+}
+
+.nav-button {
+    border: none;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+
+    padding: 10px 17px;
+    border-radius: 30px;
+
+    color: #8f2050;
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(80,20,50,0.1);
+
+    transition: 0.25s;
+}
+
+.nav-button:hover {
+    transform: translateY(-2px);
+    background: white;
+}
+
+/* =====================================================
+   LETTER
+===================================================== */
+
+.content-wrapper {
+    width: 100%;
+    max-width: 900px;
     margin: auto;
+    position: relative;
+    z-index: 3;
 }
 
 .section-title {
     text-align: center;
-    font-size: clamp(35px, 6vw, 55px);
+    font-size: clamp(34px, 6vw, 55px);
     color: #8f2050;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .section-subtitle {
     text-align: center;
     color: #7d5065;
     font-size: 18px;
-    margin-bottom: 50px;
+    margin-bottom: 35px;
 }
 
-/* =========================
-   LETTER
-========================= */
+.letter-paper {
+    background:
+        linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)),
+        #fff;
 
-.letter-box {
-    background: rgba(255,255,255,0.75);
-    backdrop-filter: blur(10px);
-    padding: 40px;
+    padding: clamp(25px, 5vw, 50px);
+
     border-radius: 25px;
-    box-shadow: 0 15px 40px rgba(100, 30, 70, 0.12);
+
+    box-shadow:
+        0 20px 55px rgba(100,30,70,0.15),
+        inset 0 0 30px rgba(255,210,230,0.25);
+
     line-height: 1.9;
     font-size: 19px;
+
+    position: relative;
 }
 
-.letter-box p {
+.letter-paper::before {
+    content: "💌";
+    position: absolute;
+    right: 25px;
+    top: -20px;
+    font-size: 42px;
+}
+
+.letter-paper p {
     margin-bottom: 18px;
 }
 
 .signature {
     text-align: right;
-    font-size: 22px;
     color: #922454;
+    font-size: 21px;
     margin-top: 30px;
 }
 
-/* =========================
+/* =====================================================
    MEMORY VAULT
-========================= */
+===================================================== */
+
+.memory-header {
+    width: 100%;
+    max-width: 1100px;
+    margin: 65px auto 25px;
+    text-align: center;
+    z-index: 3;
+}
+
+.vault-intro {
+    color: #7d5065;
+    font-size: 17px;
+}
 
 .vault {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+
     background: rgba(255,255,255,0.55);
-    border-radius: 35px;
-    padding: 35px;
-    box-shadow: 0 15px 45px rgba(90, 30, 70, 0.12);
+    backdrop-filter: blur(10px);
+
+    border-radius: 30px;
+    padding: 22px;
+
+    box-shadow: 0 20px 55px rgba(90,30,70,0.12);
+
+    position: relative;
+    z-index: 3;
 }
 
 .photo-grid {
@@ -189,61 +382,76 @@ section {
     gap: 22px;
 }
 
-/* PHOTO CARD */
-
 .photo-card {
     background: white;
     padding: 10px;
     border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(60, 20, 50, 0.14);
+
+    box-shadow: 0 8px 25px rgba(60,20,50,0.14);
+
     overflow: hidden;
+
     transition: 0.3s;
 }
 
 .photo-card:hover {
     transform: translateY(-7px) rotate(0deg);
-    box-shadow: 0 15px 35px rgba(60, 20, 50, 0.2);
+    box-shadow: 0 15px 35px rgba(60,20,50,0.2);
 }
 
 .photo-card img {
     display: block;
+
     width: 100%;
     height: 330px;
+
     object-fit: cover;
+
     border-radius: 12px;
+
     background: #f5dce8;
 }
 
-/* If a photo cannot load */
-.photo-error {
-    height: 330px;
-    display: none;
-    align-items: center;
-    justify-content: center;
+.photo-number {
     text-align: center;
-    background: #f9e3ed;
-    border-radius: 12px;
-    padding: 20px;
     color: #8f2050;
+    padding: 9px 5px 3px;
+    font-size: 14px;
 }
 
-/* =========================
-   QUESTIONS
-========================= */
+/* =====================================================
+   QUESTION
+===================================================== */
 
-.question-box {
-    margin-top: 60px;
-    background: rgba(255,255,255,0.8);
-    padding: 40px 25px;
-    border-radius: 25px;
+.question-card {
+    width: 100%;
+    max-width: 800px;
+
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(12px);
+
+    padding: 45px 25px;
+
+    border-radius: 30px;
+
     text-align: center;
-    box-shadow: 0 12px 35px rgba(80, 20, 50, 0.1);
+
+    box-shadow: 0 20px 50px rgba(80,20,50,0.13);
+
+    position: relative;
+    z-index: 3;
+}
+
+.question-emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
 }
 
 .question {
-    font-size: 28px;
+    font-size: clamp(24px, 5vw, 34px);
     color: #8f2050;
-    margin-bottom: 25px;
+    line-height: 1.4;
+    margin-bottom: 30px;
 }
 
 .options {
@@ -255,12 +463,19 @@ section {
 
 .option-btn {
     border: none;
-    padding: 13px 28px;
+
+    padding: 13px 25px;
+
     border-radius: 30px;
+
     background: #f4b5cd;
     color: #621b3b;
+
     cursor: pointer;
+
+    font-family: Georgia, serif;
     font-size: 16px;
+
     transition: 0.25s;
 }
 
@@ -271,132 +486,226 @@ section {
 }
 
 .answer {
-    margin-top: 25px;
-    font-size: 19px;
+    margin-top: 28px;
+    min-height: 35px;
+
+    font-size: 20px;
     color: #8f2050;
-    min-height: 30px;
+
+    line-height: 1.5;
 }
 
-/* =========================
-   FINAL MESSAGE
-========================= */
+/* =====================================================
+   FINAL
+===================================================== */
 
-.final {
-    text-align: center;
-    padding-bottom: 100px;
+.final-content {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 3;
 }
 
 .final-message {
-    font-size: clamp(25px, 5vw, 42px);
-    line-height: 1.5;
+    font-size: clamp(24px, 5vw, 40px);
+    line-height: 1.6;
     color: #8f2050;
-    max-width: 800px;
-    margin: auto;
 }
 
 .final-heart {
     font-size: 80px;
-    margin-top: 30px;
+    margin: 25px 0;
+
+    animation: heartbeat 1.5s infinite;
 }
 
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #87516a;
-    font-size: 15px;
+.final-small {
+    color: #7d5065;
+    font-size: 18px;
+    line-height: 1.7;
 }
 
-/* =========================
+/* =====================================================
    MOBILE
-========================= */
+===================================================== */
 
 @media (max-width: 700px) {
 
-    section {
-        padding: 60px 15px;
+    .screen {
+        padding: 25px 15px 60px;
     }
 
-    .letter-box {
-        padding: 25px;
+    .small-text {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .home h1 {
+        font-size: clamp(40px, 13vw, 65px);
+    }
+
+    .home-heart {
+        font-size: 60px;
+        margin: 20px 0;
+    }
+
+    .home-subtitle {
+        font-size: 19px;
+    }
+
+    .main-button {
+        font-size: 16px;
+        padding: 14px 27px;
+    }
+
+    .letter-screen {
+        align-items: flex-start;
+        padding-top: 80px;
+    }
+
+    .letter-paper {
+        padding: 25px 20px;
         font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .memory-header {
+        margin-top: 65px;
+    }
+
+    .memory-screen {
+        padding-left: 10px;
+        padding-right: 10px;
     }
 
     .vault {
-        padding: 15px;
+        padding: 12px;
     }
 
     .photo-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 18px;
     }
 
     .photo-card img {
         height: 360px;
     }
 
-    .photo-error {
-        height: 360px;
-    }
-
-    .question-box {
-        padding: 30px 18px;
+    .question-card {
+        padding: 35px 18px;
     }
 
     .question {
-        font-size: 23px;
+        font-size: 24px;
+    }
+
+    .option-btn {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .final-message {
+        font-size: 25px;
+    }
+
+    .final-heart {
+        font-size: 65px;
     }
 }
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .photo-card img {
+        height: 300px;
+    }
+
+    .letter-paper {
+        font-size: 16px;
+    }
+
+    .home h1 {
+        font-size: 40px;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- =========================
-     HERO
-========================= -->
+<div id="app">
 
-<header class="hero">
+<!-- ===================================================
+     FLOATING HEARTS
+=================================================== -->
 
-    <div class="hero-content">
+<div class="floating-heart" style="left:8%; animation-duration:10s; animation-delay:0s;">❤️</div>
+<div class="floating-heart" style="left:25%; animation-duration:13s; animation-delay:2s;">💕</div>
+<div class="floating-heart" style="left:45%; animation-duration:11s; animation-delay:4s;">💗</div>
+<div class="floating-heart" style="left:65%; animation-duration:14s; animation-delay:1s;">💖</div>
+<div class="floating-heart" style="left:85%; animation-duration:12s; animation-delay:5s;">❤️</div>
+
+
+<!-- ===================================================
+     HOME SCREEN
+=================================================== -->
+
+<section class="screen home active" id="home">
+
+    <div class="home-content">
 
         <div class="small-text">
-            A little surprise for you
+            ✨ A little surprise for you ✨
         </div>
 
         <h1>
-            Happy Raksha Bandhan
+            Happy<br>
+            Raksha Bandhan
         </h1>
 
-        <div class="heart">
+        <div class="home-heart">
             ❤️
         </div>
 
-        <div class="subtitle">
+        <div class="home-subtitle">
             To my cutest sister,<br>
             my favourite troublemaker &amp;<br>
             my forever little sister 🥰
         </div>
 
-        <a href="#letter" class="start-button">
+        <button class="main-button" onclick="showScreen('letter')">
             Open Your Surprise 💌
-        </a>
+        </button>
 
     </div>
 
-</header>
+</section>
 
 
-<!-- =========================
-     LETTER
-========================= -->
+<!-- ===================================================
+     LETTER SCREEN
+=================================================== -->
 
-<section id="letter">
+<section class="screen letter-screen" id="letter">
 
-    <div class="container">
+    <div class="top-nav">
+
+        <button class="nav-button" onclick="showScreen('home')">
+            ← Home
+        </button>
+
+        <button class="nav-button" onclick="showScreen('memories')">
+            Memories →
+        </button>
+
+    </div>
+
+
+    <div class="content-wrapper">
 
         <h2 class="section-title">
             A Letter For You 💌
@@ -406,7 +715,8 @@ footer {
             From your annoying but loving brother
         </p>
 
-        <div class="letter-box">
+
+        <div class="letter-paper">
 
             <p>
                 Dear Vaisu ❤️,
@@ -454,247 +764,490 @@ footer {
 
         </div>
 
+
+        <div style="text-align:center;">
+
+            <button class="main-button" onclick="showScreen('memories')">
+                Enter Memory Vault 🔐
+            </button>
+
+        </div>
+
     </div>
 
 </section>
 
 
-<!-- =========================
+<!-- ===================================================
      MEMORY VAULT
-========================= -->
+=================================================== -->
 
-<section id="memories">
+<section class="screen memory-screen" id="memories">
 
-    <div class="container">
+    <div class="top-nav">
+
+        <button class="nav-button" onclick="showScreen('letter')">
+            ← Letter
+        </button>
+
+        <button class="nav-button" onclick="showScreen('question')">
+            Next →
+        </button>
+
+    </div>
+
+
+    <div class="memory-header">
 
         <h2 class="section-title">
             🔐 Memory Vault
         </h2>
 
-        <p class="section-subtitle">
+        <p class="vault-intro">
             10 little memories that make me smile ❤️
         </p>
 
-        <div class="vault">
+    </div>
 
-            <div class="photo-grid">
 
-                <div class="photo-card">
-                    <img src="./memory-01.jpg"
-                         alt="Memory 1"
-                         onerror="showPhotoError(this)">
-                    <div class="photo-error">
-                        📸<br>
-                        Memory 1 could not be loaded.
-                    </div>
-                </div>
+    <div class="vault">
 
-                <div class="photo-card">
-                    <img src="./memory-02.jpg"
-                         alt="Memory 2"
-                         onerror="showPhotoError(this)">
-                    <div class="photo-error">
-                        📸<br>
-                        Memory 2 could not be loaded.
-                    </div>
-                </div>
+        <div class="photo-grid">
 
-                <div class="photo-card">
-                    <img src="./memory-03.jpg"
-                         alt="Memory 3"
-                         onerror="showPhotoError(this)">
-                    <div class="photo-error">
-                        📸<br>
-                        Memory 3 could not be loaded.
-                    </div>
-                </div>
 
-                <div class="photo-card">
-                    <img src="./memory-04.jpg"
-                         alt="Memory 4"
-                         onerror="showPhotoError(this)">
-                    <div class="photo-error">
-                        📸<br>
-                        Memory 4 could not be loaded.
-                    </div>
-                </div>
+            <!-- PHOTO 01 -->
 
-                <div class="photo-card">
-                    <img src="./memory-05.jpg"
-                         alt="Memory 5"
-                         onerror="showPhotoError(this)">
-                    <div class="photo-error">
-                        📸<br>
-                        Memory 5 could not be loaded.
-                    </div>
-                </div>
+            <div class="photo-card">
 
-                <div class="photo-card">
-                    <img src="./memory-06.jpg"
-                         alt="Memory 6"
-                         onerror="showPhotoError(this)">
-                    <div class="photo-error">
-                        📸<br>
-                        Memory 6 could not be loaded.
-                    </div>
-                </div>
+                <img
+                    src="./memory-01.jpg"
+                    alt="Memory 1"
+                    onerror="showPhotoError(this)"
+                >
 
-                <div class="photo-card">
-                    <img src="./memory-07.jpg"
-                         alt="Memory 7"
-                         onerror="showPhotoError(this)">
-                    <div class="photo-error">
-                        📸<br>
-                        Memory 7 could not be loaded.
-                    </div>
-                </div>
-
-                <div class="photo-card">
-                    <img src="./memory-08.jpg"
-                         alt="Memory 8"
-                         onerror="showPhotoError(this)">
-                    <div class="photo-error">
-                        📸<br>
-                        Memory 8 could not be loaded.
-                    </div>
-                </div>
-
-                <div class="photo-card">
-                    <img src="./memory-09.jpg"
-                         alt="Memory 9"
-                         onerror="showPhotoError(this)">
-                    <div class="photo-error">
-                        📸<br>
-                        Memory 9 could not be loaded.
-                    </div>
-                </div>
-
-                <div class="photo-card">
-                    <img src="./memory-10.jpg"
-                         alt="Memory 10"
-                         onerror="showPhotoError(this)">
-                    <div class="photo-error">
-                        📸<br>
-                        Memory 10 could not be loaded.
-                    </div>
+                <div class="photo-number">
+                    Memory #01 ❤️
                 </div>
 
             </div>
 
+
+            <!-- PHOTO 02 -->
+
+            <div class="photo-card">
+
+                <img
+                    src="./memory-02.jpg"
+                    alt="Memory 2"
+                    onerror="showPhotoError(this)"
+                >
+
+                <div class="photo-number">
+                    Memory #02 ❤️
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO 03 -->
+
+            <div class="photo-card">
+
+                <img
+                    src="./memory-03.jpg"
+                    alt="Memory 3"
+                    onerror="showPhotoError(this)"
+                >
+
+                <div class="photo-number">
+                    Memory #03 ❤️
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO 04 -->
+
+            <div class="photo-card">
+
+                <img
+                    src="./memory-04.jpg"
+                    alt="Memory 4"
+                    onerror="showPhotoError(this)"
+                >
+
+                <div class="photo-number">
+                    Memory #04 ❤️
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO 05 -->
+
+            <div class="photo-card">
+
+                <img
+                    src="./memory-05.jpg"
+                    alt="Memory 5"
+                    onerror="showPhotoError(this)"
+                >
+
+                <div class="photo-number">
+                    Memory #05 ❤️
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO 06 -->
+
+            <div class="photo-card">
+
+                <img
+                    src="./memory-06.jpg"
+                    alt="Memory 6"
+                    onerror="showPhotoError(this)"
+                >
+
+                <div class="photo-number">
+                    Memory #06 ❤️
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO 07 -->
+
+            <div class="photo-card">
+
+                <img
+                    src="./memory-07.jpg"
+                    alt="Memory 7"
+                    onerror="showPhotoError(this)"
+                >
+
+                <div class="photo-number">
+                    Memory #07 ❤️
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO 08 -->
+
+            <div class="photo-card">
+
+                <img
+                    src="./memory-08.jpg"
+                    alt="Memory 8"
+                    onerror="showPhotoError(this)"
+                >
+
+                <div class="photo-number">
+                    Memory #08 ❤️
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO 09 -->
+
+            <div class="photo-card">
+
+                <img
+                    src="./memory-09.jpg"
+                    alt="Memory 9"
+                    onerror="showPhotoError(this)"
+                >
+
+                <div class="photo-number">
+                    Memory #09 ❤️
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO 10 -->
+
+            <div class="photo-card">
+
+                <img
+                    src="./memory-10.jpg"
+                    alt="Memory 10"
+                    onerror="showPhotoError(this)"
+                >
+
+                <div class="photo-number">
+                    Memory #10 ❤️
+                </div>
+
+            </div>
+
+
         </div>
+
+    </div>
+
+
+    <div style="text-align:center; padding:30px 0 10px;">
+
+        <button class="main-button" onclick="showScreen('question')">
+            One Little Question 👀
+        </button>
 
     </div>
 
 </section>
 
 
-<!-- =========================
-     QUESTION
-========================= -->
+<!-- ===================================================
+     QUESTION SCREEN
+=================================================== -->
 
-<section>
+<section class="screen question-screen" id="question">
 
-    <div class="container">
+    <div class="top-nav">
 
-        <div class="question-box">
+        <button class="nav-button" onclick="showScreen('memories')">
+            ← Memories
+        </button>
 
-            <div class="question">
-                Who is the cutest sister in the world? 😌
-            </div>
+    </div>
 
-            <div class="options">
 
-                <button class="option-btn"
-                        onclick="answer('Obviously YOU! ❤️')">
-                    Me 😎
-                </button>
+    <div class="question-card">
 
-                <button class="option-btn"
-                        onclick="answer('Correct answer! It is YOU! 😂❤️')">
-                    Vaisu 🥰
-                </button>
+        <div class="question-emoji">
+            😌❤️
+        </div>
 
-                <button class="option-btn"
-                        onclick="answer('Wrong answer! Try again 😂')">
-                    Someone else 😭
-                </button>
+        <div class="question">
+            Who is the cutest sister<br>
+            in the world?
+        </div>
 
-            </div>
 
-            <div class="answer" id="answer"></div>
+        <div class="options">
+
+            <button
+                class="option-btn"
+                onclick="answer('Obviously YOU! ❤️🥰')"
+            >
+                Me 😎
+            </button>
+
+
+            <button
+                class="option-btn"
+                onclick="answer('Correct answer! It is YOU! 😂❤️')"
+            >
+                Vaisu 🥰
+            </button>
+
+
+            <button
+                class="option-btn"
+                onclick="answer('Wrong answer! Try again 😂')"
+            >
+                Someone else 😭
+            </button>
 
         </div>
+
+
+        <div class="answer" id="answer"></div>
+
+
+        <button
+            class="main-button"
+            id="finalButton"
+            onclick="showScreen('final')"
+            style="display:none;"
+        >
+            I Have One Last Thing To Say 🥹
+        </button>
 
     </div>
 
 </section>
 
 
-<!-- =========================
-     FINAL MESSAGE
-========================= -->
+<!-- ===================================================
+     FINAL SCREEN
+=================================================== -->
 
-<section class="final">
+<section class="screen final-screen" id="final">
 
-    <div class="container">
+    <div class="final-content">
+
+        <div class="small-text">
+            ❤️ Just one last thing ❤️
+        </div>
 
         <h2 class="section-title">
-            One Last Thing ❤️
+            For My Cutie Pie
         </h2>
 
-        <p class="final-message">
-            No matter how far apart we are,
-            no matter how much we tease each other,
-            and no matter how many fights we have...
-            <br><br>
-            You'll always be my little sister
-            and I'll always love you. 🥹❤️
-        </p>
 
         <div class="final-heart">
             🫶🏻
         </div>
 
+
+        <p class="final-message">
+
+            No matter how far apart we are,
+            no matter how much we tease each other,
+            and no matter how many fights we have...
+
+            <br><br>
+
+            You'll always be my little sister
+            and I'll always love you.
+
+        </p>
+
+
+        <p class="final-small">
+
+            Keep smiling, Vaisu. 🌸<br>
+            And never forget that your Bhai
+            will always have your back. ❤️
+
+        </p>
+
+
+        <button
+            class="main-button"
+            onclick="showScreen('home')"
+        >
+            Start Again ❤️
+        </button>
+
     </div>
 
 </section>
 
-
-<footer>
-    Made with ❤️ by your Bhai
-    <br>
-    Happy Raksha Bandhan, Vaisu! 🌸
-</footer>
+</div>
 
 
 <script>
 
-/* =========================
-   QUESTION ANSWER
-========================= */
+/* =====================================================
+   SCREEN NAVIGATION
+===================================================== */
 
-function answer(message) {
+function showScreen(screenName) {
 
-    document.getElementById("answer").innerHTML = message;
+    const screens = document.querySelectorAll(".screen");
+
+    screens.forEach(function(screen) {
+        screen.classList.remove("active");
+    });
+
+    const target = document.getElementById(screenName);
+
+    if (target) {
+
+        target.classList.add("active");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+
+    }
 
 }
 
 
-/* =========================
-   PHOTO ERROR HANDLER
-========================= */
+/* =====================================================
+   QUESTION
+===================================================== */
+
+function answer(message) {
+
+    const answerBox = document.getElementById("answer");
+
+    answerBox.innerHTML = message;
+
+    document.getElementById("finalButton").style.display = "inline-block";
+
+}
+
+
+/* =====================================================
+   PHOTO ERROR
+===================================================== */
 
 function showPhotoError(image) {
 
     image.style.display = "none";
 
-    const errorBox = image.nextElementSibling;
+}
 
-    if (errorBox) {
-        errorBox.style.display = "flex";
-    }
+
+/* =====================================================
+   CREATE EXTRA FLOATING HEARTS
+===================================================== */
+
+const heartSymbols = [
+    "❤️",
+    "💕",
+    "💗",
+    "💖",
+    "🌸",
+    "✨"
+];
+
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    heart.innerHTML =
+        heartSymbols[
+            Math.floor(Math.random() * heartSymbols.length)
+        ];
+
+    heart.style.left =
+        Math.random() * 100 + "%";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (8 + Math.random() * 7) + "s";
+
+    heart.style.animationDelay =
+        Math.random() * 2 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+
+        heart.remove();
+
+    }, 16000);
 
 }
+
+
+setInterval(createHeart, 1800);
+
+
+/* =====================================================
+   PREVENT ACCIDENTAL HASH JUMP
+===================================================== */
+
+window.addEventListener("load", function() {
+
+    window.scrollTo(0, 0);
+
+});
 
 </script>
 
